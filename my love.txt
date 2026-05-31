@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Falguni</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .line {
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+        .highlight { color: #ce9178; } /* Strings color in VS Code */
+        .keyword { color: #569cd6; }  /* Keyword color */
+        .comment { color: #6a9955; font-style: italic; }
+        
+        .input-area {
+            display: none; /* Hidden until messages finish */
+            margin-top: 20px;
+        }
+        
+        input[type="text"] {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #d4d4d4;
+            color: #4ec9b0;
+            font-family: inherit;
+            font-size: 16px;
+            outline: none;
+            width: 150px;
+            margin-left: 10px;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background-color: #d4d4d4;
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="comment">/* Compiling feelings.c ... */</div>
+    <div class="comment">/* Executing program ... */</div>
+    <br>
+    <div id="output"></div>
+    
+    <div class="input-area" id="inputSection1">
+        <span class="keyword">Input:</span> <span class="highlight">para jodi yes/no koba msg koribo karone:</span>
+        <input type="text" id="userInput1" autocomplete="off">
+    </div>
+
+    <div class="input-area" id="inputSection2">
+        <span class="keyword">Input:</span> <span class="highlight">Will you give us a chance? (yes/no):</span>
+        <input type="text" id="userInput2" autocomplete="off">
+    </div>
+</div>
+
+<script>
+    const mainMessages = [
+        "Hey...Falguni🤗,",
+        "tumak anedore coding t kobo akebare mon nasil kintu face to face tumar logot kotha patibo nuwaru beya napaba heikarone.",
+        "tumi ratipuwa uthi sage bhabisa kune msg dise,but beya napaba msg nidi codingt kuwa karone.",
+        "tumak 'tumi' buli a hombudhon korisu,tumi buli hombudhon koratu hoitu anusit.tothapiu tumar lagot ak sinakir dore dore hoi porisu.",
+        "moi coding likhat himan val nohoi baru,but tumi CSE r karone coding likhisu aruh...",
+        "moi anedore tumak coding likhar karone tumi kenekuwa behave kora moi najanu.tumi khong u koribo para tat kunu mur odhikar nai.",
+        "mur hridoyar ak sukot tumre alinggon. moi tumr premt pora ajon blind person.",
+        "tumr hahi tu bohut dhuniya, mur bhabona bure tumar lgt ak abuj morom jagi tulise.",
+        "tumi sage najana moi tumr pemr paksokort humai porilu.",
+        "oh.. mur kotha kuwai nai nohoi mur nam tu kobo nuwarim top secret...😅, tumi chashma pindhileu tumar ujol soku dutat moi tumar premt dubi jau.",
+        "tumi bhabisa sage aitua ki koi ase, moi indiertly tumak proposed korisu.",
+        "mur jibonoloi aabotoriya fagunjakor pora rongin fagun huwa mur falgunipriya.",
+        "moi.. tumar premt pora ajon pagol premik.",
+        "last kotha ata kou tumak white shirt t bohut dhuniya lage.",
+        "moi coding likhat akebare val nohoi holeu tumar karone,C hiki asu.",
+        "jodi tumi bhaba j muk ata chance diya then moi tumr logot kotha patiboloi haju asu,(its not a prank its serious)"
+    ];
+
+    const outputDiv = document.getElementById('output');
+    
+    function displayLines(lines, callback) {
+        let i = 0;
+        function showNextLine() {
+            if (i < lines.length) {
+                const lineDiv = document.createElement('div');
+                lineDiv.className = 'line';
+                lineDiv.innerHTML = `<span class="keyword">printf</span>(<span class="highlight">"${lines[i]}"</span>);`;
+                outputDiv.appendChild(lineDiv);
+                window.scrollTo(0, document.body.scrollHeight);
+                i++;
+                setTimeout(showNextLine, 800); 
+            } else {
+                if (callback) callback();
+            }
+        }
+        showNextLine();
+    }
+    function displayRawLines(lines, callback) {
+        let i = 0;
+        function showNextLine() {
+            if (i < lines.length) {
+                const lineDiv = document.createElement('div');
+                lineDiv.className = 'line';
+                lineDiv.innerText = lines[i];
+                outputDiv.appendChild(lineDiv);
+                window.scrollTo(0, document.body.scrollHeight);
+                i++;
+                setTimeout(showNextLine, 800);
+            } else {
+                if (callback) callback();
+            }
+        }
+        showNextLine();
+    }
+    window.onload = () => {
+        displayLines(mainMessages, () => {
+            const inputSection = document.getElementById('inputSection1');
+            inputSection.style.display = 'block';
+            document.getElementById('userInput1').focus();
+        });
+    };
+    document.getElementById('userInput1').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const val = this.value.trim().toLowerCase();
+            this.disabled = true;
+            
+            if (val === 'yes') {
+                displayRawLines([
+                    "",
+                    "Yap! thank u, give a chance",
+                    "then ami msg koribo paru Jodi paru say hii 🌕",
+                    "",
+                    "Program Finished with Exit Code 0."
+                ]);
+            } else {
+                displayRawLines([
+                    "",
+                    "Hmm... I understand. But...",
+                    "please msg t abar koba mur mur code t kiba vul hoisil ni",
+                    "",
+                    "huna tumk distrub dibo mn nai",
+                    "so, ai code tut a likhi disu aru"
+                ], () => {
+                    const inputSection2 = document.getElementById('inputSection2');
+                    inputSection2.style.display = 'block';
+                    document.getElementById('userInput2').focus();
+                });
+            }
+        }
+    });
+    document.getElementById('userInput2').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            const val = this.value.trim().toLowerCase();
+            this.disabled = true;
+            
+            if (val === 'yes') {
+                displayRawLines([
+                    "",
+                    "A second chance... Thank you!",
+                    "then ami msgt kotha patibo parim Jodi paru then say hii.",
+                    "",
+                    "Program Finished with Exit Code 0."
+                ]);
+            } else {
+                displayRawLines([
+                    "",
+                    "I respect your decision.",
+                    "but jodi kunuba ase then say 9",
+                    "jodi nai ba aiburt interseted nohoi then pisot jodi interested hoi tetiya chance diba buli ata hosa hope loi thakim",
+                    "bye dear",
+                    "",
+                    "Program Finished."
+                ]);
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
